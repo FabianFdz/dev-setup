@@ -24,13 +24,38 @@ claude plugin marketplace update fabian-dev-setup
 
 ## Plugins
 
-- **[sprint-runner](plugins/sprint-runner/)** — agents for a developer's daily
-  work. `/onboard` helps you understand a new business, `/sprint-planner`
-  checks that a Jira or Azure DevOps sprint is ready to work on, `/sprint`
-  takes a ticket to a PR ready for review, `/review-pr` reviews against the
-  ticket and the company's standards, and `/epic-creator` + `/epic` run your
-  own epics without a tracker. See the
-  [plugin README](plugins/sprint-runner/README.md).
+### [sprint-runner](plugins/sprint-runner/)
+
+Agents for a developer's daily work on a Jira or Azure DevOps sprint. You
+decide; the agents prepare, build, review and document.
+
+| Command | Use it to | Example |
+|---|---|---|
+| `/sprint` | Take a ticket from your sprint to a PR ready for review, then choose the next one | `/sprint` or `/sprint ABC-123` |
+| `/sprint-planner` | Find missing information, dependencies and ambiguities before starting | `/sprint-planner mine` |
+| `/review-pr` | Review a PR against its ticket, the company's standards and the stack's best practices | `/review-pr 318` |
+| `/onboard` | Understand a new business with a checklist made for your role | `/onboard` |
+| `/epic-creator`, `/epic` | Plan and build your own epics, without a tracker | `/epic-creator let users save favorites` |
+
+`/sprint` always follows the same path, and never merges:
+
+```
+ticket -> architect -> coder <-> pr-reviewer -> documenter -> PR -> next ticket?
+```
+
+All agents share two sets of notes, kept in `.sprint-runner/` inside your clone
+and never committed:
+
+- **Decision history** (`history/INDEX.md`, plus one file per ticket): what was
+  decided, why and by whom. New tickets are checked against it.
+- **People map** (`people/PEOPLE.md`): who works on what, an org chart, and who
+  to ask, each fact with its source.
+
+To start, connect your tracker and run `/sprint-planner mine`, which only reads.
+The [plugin README](plugins/sprint-runner/README.md) has the setup and the
+details.
+
+> Upgrading from 0.1.0? The epic pipeline that was `/sprint` is now `/epic`.
 
 ## Layout
 
