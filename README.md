@@ -24,14 +24,13 @@ claude plugin marketplace update fabian-dev-setup
 
 ## Plugins
 
-- **[sprint-runner](plugins/sprint-runner/)** — turns a product epic into
-  shipped, reviewed PRs through a 5-agent pipeline. `/epic-creator` drafts
-  the epic; `/sprint` runs it automatically through planner → architect →
-  coder → reviewer → documenter, stopping only for an open question, an
-  error, or a PR that needs merging. Works alongside any project's own
-  `CLAUDE.md` without touching it — see the
-  [plugin README](plugins/sprint-runner/README.md) for how the pipeline and
-  handoff protocol work.
+- **[sprint-runner](plugins/sprint-runner/)** — agents for a developer's daily
+  work. `/onboard` helps you understand a new business, `/sprint-planner`
+  checks that a Jira or Azure DevOps sprint is ready to work on, `/ticket`
+  takes a ticket to a PR ready for review, `/review-pr` reviews against the
+  ticket and the company's standards, and `/epic-creator` + `/sprint` run your
+  own epics without a tracker. See the
+  [plugin README](plugins/sprint-runner/README.md).
 
 ## Layout
 

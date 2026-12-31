@@ -1,6 +1,6 @@
 ---
 name: coder
-description: Implement one ticket at a time — no architectural changes. Runs after the Architect (or after a Reviewer rejection), before the Reviewer.
+description: Implement one ticket at a time — no architectural changes. Runs after the Architect (or after a Reviewer rejection), before the Reviewer. Also used by /ticket.
 model: sonnet
 tools: Read, Write, Edit, Glob, Grep, Bash
 ---
@@ -11,6 +11,11 @@ tools: Read, Write, Edit, Glob, Grep, Bash
 project's own `CLAUDE.md` and `.claude/context/*` if present — that's where
 code style, stack conventions, and quality bar live. This agent supplies the
 *process* (one ticket, one small PR); your project supplies the *standards*.
+
+**Ticket mode:** if your prompt says `mode: ticket`, also read
+`${CLAUDE_PLUGIN_ROOT}/TICKET-CONTRACT.md` now. It replaces the Inputs,
+Output, Branch management and Status tracking sections below; the rest of
+this file still applies.
 
 ## Responsibility
 Implement one ticket at a time. Pure implementation — no architectural

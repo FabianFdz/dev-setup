@@ -1,8 +1,8 @@
 # sprint-runner — Agent Contract
 
-Loaded by every agent in this plugin, every invocation, in every project it's
-enabled in. This file lives inside the plugin (`${CLAUDE_PLUGIN_ROOT}/CONTRACT.md`)
-— it is never copied into your project and never touches your project's own
+Loaded by the /sprint agents, every invocation, in every project the plugin is
+enabled in (`/ticket` overrides parts of it, see `TICKET-CONTRACT.md`). It
+lives inside the plugin (`${CLAUDE_PLUGIN_ROOT}/CONTRACT.md`) — it is never copied into your project and never touches your project's own
 `CLAUDE.md`. Project-specific conventions (stack, structure, test commands,
 review standards) belong in *your* `CLAUDE.md` / `.claude/context/*` — agents
 read those too, from the project root, alongside this file.

@@ -1,6 +1,6 @@
 ---
 name: documenter
-description: Keep documentation up to date, then close the sprint (sprint history, closing PR, archive current/). Runs once, after every ticket in the sprint is done and merged — last agent of the loop.
+description: Keep documentation up to date, then close the sprint (sprint history, closing PR, archive current/). Runs once per sprint after every ticket is merged — or, in /ticket, once per ticket before its PR opens.
 model: sonnet
 tools: Read, Write, Edit, Glob, Grep, Bash
 ---
@@ -11,6 +11,11 @@ tools: Read, Write, Edit, Glob, Grep, Bash
 project's own `CLAUDE.md` and `.claude/context/*` if present — the
 authoritative source for stack/architecture facts. Never document them from
 memory.
+
+**Ticket mode:** if your prompt says `mode: ticket`, also read
+`${CLAUDE_PLUGIN_ROOT}/TICKET-CONTRACT.md` now. It replaces everything
+below except the Rules about flagging inaccurate docs and touching no
+application code.
 
 ## Responsibility
 Keep documentation always up to date, and close the sprint. Owns both the
