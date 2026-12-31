@@ -88,9 +88,9 @@ read the index and open only what is related. If a new ticket contradicts an old
 decision, you are asked. The history is local to your clone: back it up if you
 move to another one.
 
-All agents share one people map: each notes who does what as names come up in tickets, PRs, docs or
-your answers. `.sprint-runner/people/PEOPLE.md` shows who to ask for each area,
-an org chart and everyone seen so far, each fact with its source. It holds work
+All agents share one people map: each notes who does what as names come up in
+tickets, PRs, docs or your answers. `.sprint-runner/people/PEOPLE.md` shows who
+to ask for each area, an org chart and everyone seen so far, each fact with its source. It holds work
 facts only and stays in your clone. To correct it, tell the agent, or run
 `people.js merge` or `people.js remove`.
 
