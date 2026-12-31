@@ -34,6 +34,7 @@ function workspacePaths(root) {
     activePath: path.join(base, 'active-ticket'),
     ticketsDir: path.join(base, 'tickets'),
     historyDir: path.join(base, 'history'),
+    peopleDir: path.join(base, 'people'),
     sprintsDir: path.join(base, 'sprints'),
     reviewsDir: path.join(base, 'reviews'),
     onboardingDir: path.join(base, 'onboarding'),
@@ -42,7 +43,7 @@ function workspacePaths(root) {
 
 function initWorkspace(root) {
   const paths = workspacePaths(root);
-  for (const dir of [paths.ticketsDir, paths.historyDir, paths.sprintsDir, paths.reviewsDir, paths.onboardingDir]) {
+  for (const dir of [paths.ticketsDir, paths.historyDir, paths.peopleDir, paths.sprintsDir, paths.reviewsDir, paths.onboardingDir]) {
     fs.mkdirSync(dir, { recursive: true });
   }
   const excludePath = path.resolve(root, git(['rev-parse', '--git-path', 'info/exclude'], root));

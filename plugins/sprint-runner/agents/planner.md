@@ -98,3 +98,11 @@ you cannot know them yet), `docsUpdated: "pending"`, `sprintStatus: "in_progress
 and `updatedAt` (real UTC timestamp, see CONTRACT.md). `designPr`/`designMerged`
 are required by `${CLAUDE_PLUGIN_ROOT}/schemas/status.schema.json` — omitting
 them fails validation.
+
+## People
+When a name comes up with what that person does, record it. Read
+`${CLAUDE_PLUGIN_ROOT}/PEOPLE.md` for the rules before the first time:
+```sh
+node "${CLAUDE_PLUGIN_ROOT}/scripts/people.js" add '<name>' --does '<area>' --source '<ticket, PR or file>'
+```
+To know who to ask, read `.sprint-runner/people/PEOPLE.md`.

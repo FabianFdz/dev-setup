@@ -41,6 +41,12 @@ know yet": it becomes a checklist item.
    payments, health); when they started, and what's expected in the first
    weeks.
 
+Record the people they name, by the rules in `${CLAUDE_PLUGIN_ROOT}/PEOPLE.md`:
+```sh
+node "${CLAUDE_PLUGIN_ROOT}/scripts/people.js" add '<name>' --role '<role>' --team '<team>' --reports-to '<name>' --does '<area>' --source 'human'
+```
+Do the same whenever a new name comes up later.
+
 Play back what you understood in a few lines, correct it with them, and write
 `profile.md`. Don't record salary, health or opinions about colleagues.
 
@@ -82,7 +88,8 @@ One item at a time:
 2. Explain what `findings.md` says, or launch the guide on that item when the
    answer needs research. Keep facts, inferences and unknowns apart, and never
    fill a gap in the business with a plausible story.
-3. For what only people know, prepare the exact questions and whom to ask, and
+3. For what only people know, prepare the exact questions and whom to ask
+   (`.sprint-runner/people/PEOPLE.md`), and
    help them process the answers when they come back.
 4. Check the **Done when** with them: have them explain it, or trace the flow.
    Correct what's off, kindly and precisely.

@@ -88,6 +88,12 @@ read the index and open only what is related. If a new ticket contradicts an old
 decision, you are asked. The history is local to your clone: back it up if you
 move to another one.
 
+All agents share one people map: each notes who does what as names come up in tickets, PRs, docs or
+your answers. `.sprint-runner/people/PEOPLE.md` shows who to ask for each area,
+an org chart and everyone seen so far, each fact with its source. It holds work
+facts only and stays in your clone. To correct it, tell the agent, or run
+`people.js merge` or `people.js remove`.
+
 The review standards live in `.claude/context/review-standards.md`, with a
 source for each rule. Commit it if you want your team to share it; your own
 additions go under `## Manual`, which is never rewritten. `/review-pr standards`
@@ -121,14 +127,14 @@ hand-rolled, zero npm packages).
 ## What lives where
 
 - **In the plugin** (never copied into your project): the agents, the skills,
-  `CONTRACT.md`, `TICKET-CONTRACT.md`, `TRACKERS.md`, the schemas and the
+  `CONTRACT.md`, `TICKET-CONTRACT.md`, `TRACKERS.md`, `PEOPLE.md`, the schemas and the
   scripts.
 - **In your project, git-tracked** — only with `/epic`: `docs/epics/`,
   `docs/adr/`, `docs/sprint-history/`, `.claude/handoffs/` and
   `.claude/memory/`. The other commands only add
   `.claude/context/review-standards.md`, and leave committing it to you.
 - **In your clone only**: `.sprint-runner/` holds ticket snapshots,
-  designs, reviews, the decision history, sprint reports and your onboarding. It is listed in
+  designs, reviews, the decision history, the people map, sprint reports and your onboarding. It is listed in
   `.git/info/exclude`, so it never reaches a PR.
 
 ## Extending

@@ -75,6 +75,10 @@ If `done` refuses because the agent left something unfinished, relaunch it once
 with the exact message. If it refuses again, stop and report. If the agent wrote
 `questions.md`, don't call `done`: loop.
 
+**People.** You read tickets, comments and PRs too: record who does what, by the
+rules in `${CLAUDE_PLUGIN_ROOT}/PEOPLE.md`, with
+`node "${CLAUDE_PLUGIN_ROOT}/scripts/people.js" add '<name>' --does '<area>' --source '<ticket, PR or human>'`.
+
 ## Pick a ticket
 1. Query the current sprint for the human's open tickets, by priority. Show a
    short overview first: sprint name and days left, their tickets by state, and
@@ -111,7 +115,8 @@ to do with it. Never stash, commit or discard it yourself.
    `.sprint-runner/history/INDEX.md` first: it may have been decided already. If
    the ticket contradicts a past decision, show both and ask.
 3. Ask the human everything that is missing at once, and record the answers
-   under `## Clarifications`. If someone else has to answer, offer to leave this
+   under `## Clarifications`. If someone else has to answer, say who (from
+   `.sprint-runner/people/PEOPLE.md`) and why them, and offer to leave this
    ticket and pick another.
 
 To leave a ticket for later: `FLOW park`, then pick another. `FLOW use <id>`

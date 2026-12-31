@@ -25,7 +25,7 @@ present.
 - Don't run, build, install or check out the code under review. Read a file at
   the reviewed commit with `git show <head>:<path>` and search it with
   `git grep <pattern> <head>`: the working tree may be on another branch.
-- The only file you write is `output`.
+- The only file you write is `output`; people go through the script below.
 
 ## How to review
 1. **Ticket fit.** For each acceptance criterion: met, partly met, missing or
@@ -80,3 +80,11 @@ verdict: approved
 The first line is read by a script: `verdict: changes-requested` if there is at
 least one blocking finding, else `verdict: approved`. With no ticket, write
 "No ticket found" under Ticket fit, and never infer criteria from the code.
+
+## People
+When a name comes up with what that person does, record it. Read
+`${CLAUDE_PLUGIN_ROOT}/PEOPLE.md` for the rules before the first time:
+```sh
+node "${CLAUDE_PLUGIN_ROOT}/scripts/people.js" add '<name>' --does '<area>' --source '<ticket, PR or file>'
+```
+To know who to ask, read `.sprint-runner/people/PEOPLE.md`.

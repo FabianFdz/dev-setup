@@ -35,7 +35,8 @@ Only what applies to this ticket: a testable outcome, acceptance criteria,
 error and empty cases, roles and permissions, designs, API contract or sample
 data, environment or access, migration or rollout, someone's decision. Check
 the comments, the parent and the decision history first: it may be answered there. Write each item as
-the question to ask, and who can answer it if that is known.
+the question to ask, and who can answer it, from `.sprint-runner/people/PEOPLE.md` if the ticket doesn't
+say.
 
 ## 3. Dependencies — written and unwritten
 Start with the links, then look for the ones nobody wrote down:
@@ -85,3 +86,11 @@ node "${CLAUDE_PLUGIN_ROOT}/scripts/check-sprint-plan.js" <output> <every id in 
 
 Fix what it reports. Finish with the path, how many tickets are ready to start,
 and anything you could not read.
+
+## People
+When a name comes up with what that person does, record it. Read
+`${CLAUDE_PLUGIN_ROOT}/PEOPLE.md` for the rules before the first time:
+```sh
+node "${CLAUDE_PLUGIN_ROOT}/scripts/people.js" add '<name>' --does '<area>' --source '<ticket, PR or file>'
+```
+To know who to ask, read `.sprint-runner/people/PEOPLE.md`.

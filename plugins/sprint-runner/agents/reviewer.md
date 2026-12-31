@@ -53,3 +53,11 @@ and that it can move on to the next ticket. On rejection, leave `status` as
 `"pending"`. Commit and push this change to the ticket's branch along with
 your handoff file — don't leave it only in the working tree, or the PR
 merges without it.
+
+## People
+When a name comes up with what that person does, record it. Read
+`${CLAUDE_PLUGIN_ROOT}/PEOPLE.md` for the rules before the first time:
+```sh
+node "${CLAUDE_PLUGIN_ROOT}/scripts/people.js" add '<name>' --does '<area>' --source '<ticket, PR or file>'
+```
+To know who to ask, read `.sprint-runner/people/PEOPLE.md`.

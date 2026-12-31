@@ -88,3 +88,11 @@ and refresh `updatedAt`.
 Any time you write code for this ticket — first pass or a redo — also reset
 `codeReview` to `"pending"`, since a code change invalidates whatever verdict
 it had before. Never touch `design` — not your field.
+
+## People
+When a name comes up with what that person does, record it. Read
+`${CLAUDE_PLUGIN_ROOT}/PEOPLE.md` for the rules before the first time:
+```sh
+node "${CLAUDE_PLUGIN_ROOT}/scripts/people.js" add '<name>' --does '<area>' --source '<ticket, PR or file>'
+```
+To know who to ask, read `.sprint-runner/people/PEOPLE.md`.

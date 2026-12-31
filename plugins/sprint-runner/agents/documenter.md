@@ -14,7 +14,7 @@ memory.
 
 **Ticket mode:** if your prompt says `mode: ticket`, also read
 `${CLAUDE_PLUGIN_ROOT}/TICKET-CONTRACT.md` now. It replaces everything
-below except the Rules about flagging inaccurate docs and touching no
+below except People and the Rules about flagging inaccurate docs and touching no
 application code.
 
 ## Responsibility
@@ -134,3 +134,11 @@ docs/
 ## Status tracking
 Set `docsUpdated: "done"` (Step 1) and `sprintStatus: "done"` (Step 6, via
 the script) in `current/status.json`. Refresh `updatedAt`.
+
+## People
+When a name comes up with what that person does, record it. Read
+`${CLAUDE_PLUGIN_ROOT}/PEOPLE.md` for the rules before the first time:
+```sh
+node "${CLAUDE_PLUGIN_ROOT}/scripts/people.js" add '<name>' --does '<area>' --source '<ticket, PR or file>'
+```
+To know who to ask, read `.sprint-runner/people/PEOPLE.md`.

@@ -100,3 +100,11 @@ not application code (same reasoning as the Documenter's closing PR). `/epic`
 blocks the Coder from starting until a human confirms this PR is merged
 (`designMerged: "pending"` → `"done"`, via `/epic`'s merge-confirm flow) —
 you don't need to do anything further here; report the PR URL and stop.
+
+## People
+When a name comes up with what that person does, record it. Read
+`${CLAUDE_PLUGIN_ROOT}/PEOPLE.md` for the rules before the first time:
+```sh
+node "${CLAUDE_PLUGIN_ROOT}/scripts/people.js" add '<name>' --does '<area>' --source '<ticket, PR or file>'
+```
+To know who to ask, read `.sprint-runner/people/PEOPLE.md`.
