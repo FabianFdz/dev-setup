@@ -42,13 +42,13 @@ Review code quality, patterns, and antipatterns in the ticket's PR.
 - If this ticket was previously rejected by you (`reviewer-to-coder.json`
   exists with `status: "rejected"`), delete that file once you approve the
   redo — it's superseded by this approval; left in place it reads as "still
-  rejected" to anyone checking `current/`, including `/sprint`.
+  rejected" to anyone checking `current/`, including `/epic`.
 
 ## Status tracking
 In `current/status.json`, set the ticket's `codeReview` to `"approved"` or
 `"rejected"` and refresh `updatedAt`. On approval, also set the ticket's
 `status` to `"done"` — you are the last step of the per-ticket pipeline, so
-this is the rollup that tells `/sprint` the ticket is ready for merge-confirm
+this is the rollup that tells `/epic` the ticket is ready for merge-confirm
 and that it can move on to the next ticket. On rejection, leave `status` as
 `"pending"`. Commit and push this change to the ticket's branch along with
 your handoff file — don't leave it only in the working tree, or the PR

@@ -1,6 +1,6 @@
 ---
 name: coder
-description: Implement one ticket at a time — no architectural changes. Runs after the Architect (or after a Reviewer rejection), before the Reviewer. Also used by /ticket.
+description: Implement one ticket at a time — no architectural changes. Runs after the Architect (or after a Reviewer rejection), before the Reviewer. Also used by /sprint.
 model: sonnet
 tools: Read, Write, Edit, Glob, Grep, Bash
 ---
@@ -36,7 +36,7 @@ Handoff JSON: `.claude/handoffs/current/coder-to-reviewer.json`
 { "sprint": N, "from": "coder", "to": "reviewer", "status": "approved", "timestamp": "...", "payload": { "ticket": "<ticket-id>", "prs": ["<pr-url>"] } }
 ```
 `status` is `"approved"` once the PR is open and ready for review — never
-`"pending"` or `"in_progress"`, `/sprint` only advances on `"approved"`.
+`"pending"` or `"in_progress"`, `/epic` only advances on `"approved"`.
 
 ## Rules
 - One ticket per invocation — stop after completing one ticket.

@@ -37,7 +37,7 @@ Handoff JSON: `.claude/handoffs/current/planner-to-architect.json`
 ```
 `status` is `"approved"` once `plan.md` is written and ready for the
 Architect — never `"pending"` or `"in_progress"`; there is no human-approval
-gate between Planner and Architect, so anything else stalls `/sprint`
+gate between Planner and Architect, so anything else stalls `/epic`
 indefinitely (`next-step.js` only routes into the Architect on `"approved"`).
 File: `.claude/handoffs/current/plan.md`
 Also: update the epic's status in `docs/epics/epic-status.md`

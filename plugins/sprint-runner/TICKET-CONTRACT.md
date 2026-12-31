@@ -1,7 +1,7 @@
 # sprint-runner — Ticket mode
 
-`/ticket` takes one Jira or Azure DevOps ticket to a PR that is ready for
-review. It reuses the architect, coder and documenter from `/sprint`, launched
+`/sprint` takes one Jira or Azure DevOps ticket to a PR that is ready for
+review. It reuses the architect, coder and documenter from `/epic`, launched
 with `mode: ticket`. In that mode this file replaces, for the agent:
 
 - its Inputs, Output, Status tracking and Branch management / PR sections;
@@ -21,7 +21,7 @@ already exists and is checked out.
 
 | File in `dir` | Written by | Holds |
 |---|---|---|
-| `ticket.md` | `/ticket` | The ticket, its comments, and the human's clarifications |
+| `ticket.md` | `/sprint` | The ticket, its comments, and the human's clarifications |
 | `design.md` | architect | What to build and where |
 | `review.md` | pr-reviewer | Verdict and findings; earlier ones become `review-1.md`, … |
 | `docs.md` | documenter | Docs updated, or why none were needed |
@@ -34,7 +34,7 @@ already exists and is checked out.
   force-add it, and don't mention it in code, commits or the PR. Your memory
   file is `.sprint-runner/memory/{agent}.md` in this mode.
 - **Stay on `branch`.** Don't create or switch branches, push, open PRs, merge
-  or rebase. `/ticket` pushes and opens the PR.
+  or rebase. `/sprint` pushes and opens the PR.
 - **Commit what you changed**, staging files by name (never `git add -A` or
   `git add .`), in the repo's own commit style with the ticket id. Leave no
   uncommitted changes in tracked files.

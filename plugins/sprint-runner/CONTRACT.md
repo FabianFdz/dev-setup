@@ -1,7 +1,7 @@
 # sprint-runner — Agent Contract
 
-Loaded by the /sprint agents, every invocation, in every project the plugin is
-enabled in (`/ticket` overrides parts of it, see `TICKET-CONTRACT.md`). It
+Loaded by the `/epic` agents, every invocation, in every project the plugin is
+enabled in (`/sprint` overrides parts of it, see `TICKET-CONTRACT.md`). It
 lives inside the plugin (`${CLAUDE_PLUGIN_ROOT}/CONTRACT.md`) — it is never copied into your project and never touches your project's own
 `CLAUDE.md`. Project-specific conventions (stack, structure, test commands,
 review standards) belong in *your* `CLAUDE.md` / `.claude/context/*` — agents
@@ -26,14 +26,14 @@ Sprint close (after every ticket is done and merged):
   archives current/ -> sprint-{N}/)
 ```
 
-`/sprint` runs this loop automatically, agent after agent, and only stops for
+`/epic` runs this loop automatically, agent after agent, and only stops for
 a human when there's a weighty reason: an open question — which it asks you
 directly, in the same run, not by pointing you at a file — an error (broken
 state, failed validation, a step the script can't route), or a PR that needs
 merging (`merge-confirm`). It never stops just because one agent finished
 and the next step is mechanically obvious. It does stop once a sprint fully
 closes (the Documenter has archived `current/`) rather than auto-starting
-the next sprint's Planner — that's its own `/sprint` call.
+the next sprint's Planner — that's its own `/epic` call.
 
 ## On uncertainty
 
@@ -48,8 +48,8 @@ no memory of this sprint to answer it}
 
 ## Answer
 ```
-You do not ask the human yourself — `/sprint` does. An unanswered
-`questions.md` is always a hard stop: `/sprint` reads it, asks the human the
+You do not ask the human yourself — `/epic` does. An unanswered
+`questions.md` is always a hard stop: `/epic` reads it, asks the human the
 question directly in that same run, and once they answer, writes the answer
 into the `## Answer` section and re-runs you.
 
@@ -93,7 +93,7 @@ never its own standalone PR — fold it into whichever PR is already open.
 ## Handoff protocol
 
 All agent-to-agent communication happens via JSON files in
-`.claude/handoffs/current/` — never via prose. `/sprint` bootstraps this
+`.claude/handoffs/current/` — never via prose. `/epic` bootstraps this
 directory the first time it's missing.
 
 - Every handoff uses the envelope: `{ sprint, from, to, status, timestamp, payload }`.
@@ -109,7 +109,7 @@ directory the first time it's missing.
 - Sprint working artifacts (`plan.md`, `design.md`) also live in `current/`
   and get archived with the sprint by the Documenter.
 - Schemas: `${CLAUDE_PLUGIN_ROOT}/schemas/handoff.schema.json` and
-  `status.schema.json`. `/sprint` validates every file in `current/` against
+  `status.schema.json`. `/epic` validates every file in `current/` against
   them before doing anything else — if validation fails, it stops and reports
   the error instead of guessing.
 
@@ -118,7 +118,7 @@ directory the first time it's missing.
 Tracked deterministically in `current/status.json`, never by judgment.
 - **Ticket done**: `design`, `code`, and `codeReview` are all
   `done`/`approved`.
-- **Ticket merged**: `merged: "done"` — set only by `/sprint`, only after a
+- **Ticket merged**: `merged: "done"` — set only by `/epic`, only after a
   human explicitly confirms the merge. `status: "done"` alone does NOT mean
   merged.
 - **Sprint done**: `plan: "done"`, every ticket `status: "done"` AND

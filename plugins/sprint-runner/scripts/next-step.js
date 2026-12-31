@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 'use strict';
 /**
- * Deterministic "what's next" resolver for the /sprint command.
+ * Deterministic "what's next" resolver for the /epic command.
  *
  * Ticket routing (design -> code -> review -> merge) is driven by
  * status.json, not by handoff files in priority order — handoff files are
@@ -10,12 +10,12 @@
  * have that problem: each agent overwrites its own field in place.
  *
  * ticket.status: 'done' means the Reviewer approved it — NOT that the PR
- * merged. ticket.merged: 'done' is set by /sprint right after the human
+ * merged. ticket.merged: 'done' is set by /epic right after the human
  * confirms the merge. Once every ticket is done and merged, this
  * recommends the Documenter (sprint close).
  *
  * Read-only: prints one JSON decision to stdout. Doesn't launch agents,
- * write handoffs, or touch git — /sprint does whatever the decision says.
+ * write handoffs, or touch git — /epic does whatever the decision says.
  *
  * Usage: node next-step.js
  * Exit codes: 0 = decision printed · 1 = error reading state.
@@ -43,7 +43,7 @@ function print(decision) {
 }
 
 if (!fs.existsSync(currentDir)) {
-  console.error(`No current/ directory at ${currentDir}. Run /sprint again — it bootstraps this on first use.`);
+  console.error(`No current/ directory at ${currentDir}. Run /epic again — it bootstraps this on first use.`);
   process.exit(1);
 }
 

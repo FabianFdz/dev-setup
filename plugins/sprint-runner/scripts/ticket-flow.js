@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 'use strict';
 /**
- * State machine for /ticket: one tracker ticket (Jira / Azure DevOps) from
+ * State machine for /sprint: one tracker ticket (Jira / Azure DevOps) from
  * intake to a PR that is ready for review.
  *
  *   intake -> design -> code -> review -> document -> pr -> ready

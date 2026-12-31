@@ -1,6 +1,6 @@
 ---
 name: sprint-planner
-description: Analyze the tickets of a Jira or Azure DevOps sprint for missing information, dependencies and ambiguities, and write the sprint report. Used by /sprint-planner. Not the epic planner of /sprint.
+description: Analyze the tickets of a Jira or Azure DevOps sprint for missing information, dependencies and ambiguities, and write the sprint report. Used by /sprint-planner. Not the epic planner of /epic.
 model: opus
 ---
 

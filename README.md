@@ -26,9 +26,9 @@ claude plugin marketplace update fabian-dev-setup
 
 - **[sprint-runner](plugins/sprint-runner/)** — agents for a developer's daily
   work. `/onboard` helps you understand a new business, `/sprint-planner`
-  checks that a Jira or Azure DevOps sprint is ready to work on, `/ticket`
+  checks that a Jira or Azure DevOps sprint is ready to work on, `/sprint`
   takes a ticket to a PR ready for review, `/review-pr` reviews against the
-  ticket and the company's standards, and `/epic-creator` + `/sprint` run your
+  ticket and the company's standards, and `/epic-creator` + `/epic` run your
   own epics without a tracker. See the
   [plugin README](plugins/sprint-runner/README.md).
 

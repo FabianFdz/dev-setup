@@ -7,7 +7,7 @@
     {
       "name": "sprint-runner",
       "source": "./plugins/sprint-runner",
-      "description": "Developer workflow agents: /onboard, /sprint-planner, /ticket (Jira or Azure DevOps ticket to review-ready PR), /review-pr, and the /epic-creator + /sprint epic pipeline."
+      "description": "Developer workflow agents: /sprint works through your Jira or Azure DevOps sprint, ticket to review-ready PR; plus /sprint-planner, /review-pr, /onboard, and /epic-creator + /epic for your own epics."
     }
   ]
 }

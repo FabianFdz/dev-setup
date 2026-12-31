@@ -1,6 +1,6 @@
 ---
 name: standards-researcher
-description: Find the company's engineering standards and the best practices for a repo's stack, and write them to .claude/context/review-standards.md with a source for every rule. Used by /review-pr and /ticket.
+description: Find the company's engineering standards and the best practices for a repo's stack, and write them to .claude/context/review-standards.md with a source for every rule. Used by /review-pr and /sprint.
 model: sonnet
 ---
 

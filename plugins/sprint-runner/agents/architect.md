@@ -1,6 +1,6 @@
 ---
 name: architect
-description: Produce technical design and ADRs from the plan. Runs after Planner, before the Coder. Also used by /ticket.
+description: Produce technical design and ADRs from the plan. Runs after Planner, before the Coder. Also used by /sprint.
 model: opus
 tools: Read, Write, Edit, Glob, Grep, Bash
 ---
@@ -96,7 +96,7 @@ commit on the same branch if the commit happened before `gh pr create`
 returned the URL — still a single PR).
 
 **This PR is never routed through the Reviewer** — it's prose and config,
-not application code (same reasoning as the Documenter's closing PR). `/sprint`
+not application code (same reasoning as the Documenter's closing PR). `/epic`
 blocks the Coder from starting until a human confirms this PR is merged
-(`designMerged: "pending"` → `"done"`, via `/sprint`'s merge-confirm flow) —
+(`designMerged: "pending"` → `"done"`, via `/epic`'s merge-confirm flow) —
 you don't need to do anything further here; report the PR URL and stop.

@@ -1,8 +1,8 @@
 'use strict';
 /**
- * Local workspace shared by /ticket, /sprint-planner, /review-pr and /onboard.
+ * Local workspace shared by /sprint, /sprint-planner, /review-pr and /onboard.
  *
- * Unlike /sprint's handoffs (committed with the project), everything here is
+ * Unlike /epic's handoffs (committed with the project), everything here is
  * private to one developer's clone: it is listed in .git/info/exclude, so it
  * never shows up in a PR and never touches the team's .gitignore. It sits
  * outside .claude/ because Claude Code asks for approval on every write there.

@@ -41,7 +41,7 @@ Use the first one that works, and keep to it for the whole run:
    The commands below are the starting point; if one is rejected, check
    `--help` for your version instead of guessing.
 3. **Neither**: stop and give the human the setup from the plugin README. They
-   can also paste a ticket, which is enough for `/ticket` but not for
+   can also paste a ticket, which is enough for `/sprint` but not for
    `/sprint-planner`.
 
 ### Jira

@@ -1,6 +1,6 @@
 {
   "name": "sprint-runner",
-  "description": "Developer workflow agents for Claude Code. /onboard learns a new business with you, /sprint-planner checks a Jira or Azure DevOps sprint, /ticket takes a ticket to a review-ready PR, /review-pr reviews against ticket and standards, and /epic-creator + /sprint run your own epics.",
+  "description": "Developer workflow agents for Claude Code. /onboard learns a new business with you, /sprint-planner checks a Jira or Azure DevOps sprint, /sprint takes a ticket to a review-ready PR, /review-pr reviews against ticket and standards, and /epic-creator + /epic run your own epics.",
   "version": "0.2.0",
   "author": {
     "name": "Fabian Fernandez"

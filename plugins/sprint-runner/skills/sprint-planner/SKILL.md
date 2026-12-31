@@ -39,4 +39,4 @@ Read `${CLAUDE_PLUGIN_ROOT}/TRACKERS.md` first. This only reads the tracker.
 7. If the user answers a pending item, record it under `## Clarifications` in
    that ticket's `ticket.md` and update the report.
 
-`/ticket` reads this report when it offers the next ticket.
+`/sprint` reads this report when it offers the next ticket.

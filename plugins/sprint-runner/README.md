@@ -6,9 +6,9 @@ A Claude Code plugin with agents for a developer's daily work:
 |---|---|
 | `/onboard` | Interviews you about your role, stack and responsibilities, builds a checklist to understand the business, and works through it with you |
 | `/sprint-planner` | Reads every ticket in the current sprint and reports missing information, dependencies (also unwritten ones) and ambiguities |
-| `/ticket [id]` | Takes a Jira or Azure DevOps ticket to a PR ready for review, docs included, then asks which one is next |
+| `/sprint [id]` | Works through your current Jira or Azure DevOps sprint: takes the ticket you pick to a PR ready for review, docs included, then asks which one is next |
 | `/review-pr <n>` | Reviews a PR against its ticket, the company's standards and the stack's best practices |
-| `/epic-creator`, `/sprint` | Runs your own epics, with no tracker, from idea to merged PRs |
+| `/epic-creator`, `/epic` | Runs your own epics, with no tracker, from idea to merged PRs |
 
 Works alongside your project's own `CLAUDE.md` — its agents follow it and never
 edit it. Its own rules live in `CONTRACT.md`, bundled inside the plugin, and
@@ -40,7 +40,7 @@ claude plugin marketplace update fabian-dev-setup
 
 ## Connect your tracker
 
-`/sprint-planner`, `/ticket` and `/review-pr` read Jira or Azure DevOps through
+`/sprint-planner`, `/sprint` and `/review-pr` read Jira or Azure DevOps through
 an MCP server or the vendor's CLI. One is enough:
 
 ```bash
@@ -55,19 +55,19 @@ az extension add --name azure-devops && az login
 ```
 
 PRs go through `gh` (GitHub) or `az repos` (Azure Repos), whichever matches your
-`origin`. On other hosts `/ticket` pushes the branch and hands you the PR text.
+`origin`. On other hosts `/sprint` pushes the branch and hands you the PR text.
 The plugin only reads the tracker: it never changes a ticket unless you ask.
 
 ## Tracker workflow
 
 ```
 /sprint-planner        # is the sprint ready? add "mine" for your tickets only
-/ticket                # pick from your sprint, or /ticket ABC-123
+/sprint                # pick from your sprint, or /sprint ABC-123
 /review-pr 123         # review someone's PR; asks before it posts anything
 /onboard               # the first day at a new company; run again to continue
 ```
 
-`/ticket` runs, on a branch cut from your base branch:
+`/sprint` runs, on a branch cut from your base branch:
 
 ```
 intake -> architect -> coder <-> pr-reviewer -> documenter -> PR -> next ticket?
@@ -75,7 +75,7 @@ intake -> architect -> coder <-> pr-reviewer -> documenter -> PR -> next ticket?
 
 It stops to ask you when the ticket is missing something, after three reviews
 in a row that request changes, and before each new ticket. It never merges. If
-your reviewers ask for changes, `/ticket ABC-123` picks the PR up again.
+your reviewers ask for changes, `/sprint ABC-123` picks the PR up again.
 
 `scripts/ticket-flow.js` decides the order, not the agents: the PR can't open
 before the docs step is done, and source code touched after the review goes back
@@ -89,20 +89,23 @@ that file is written.
 
 ## Epic workflow
 
-`/sprint` runs planner → architect → [you merge the design PR] → (coder →
+For personal projects without a tracker. Up to 0.1.0 this was `/sprint`: if you
+have an epic halfway through, continue it with `/epic`.
+
+`/epic` runs planner → architect → [you merge the design PR] → (coder →
 reviewer → [you merge]) per ticket → documenter. It stops only for a question,
 an error or a PR that needs merging.
 
 ```
 /epic-creator add a "favorite desks" list users can star and filter by
-/sprint   # runs planner -> architect -> ... automatically, pausing only to
+/epic   # runs planner -> architect -> ... automatically, pausing only to
           # ask you a question, report an error, or confirm a PR merge
-/sprint   # run again after each pause (a merge you confirmed, a question
+/epic   # run again after each pause (a merge you confirmed, a question
           # you resolved, or a sprint that just closed) to keep going
 ...
 ```
 
-`/sprint` bootstraps `.claude/handoffs/current/` and `docs/epics/` in the
+`/epic` bootstraps `.claude/handoffs/current/` and `docs/epics/` in the
 target project on first use — nothing to set up by hand beyond installing
 the plugin. It needs `git` and `gh` (GitHub CLI) on your PATH, and `node` for
 its own scripts (no other dependency — the schema validator is
@@ -113,7 +116,7 @@ hand-rolled, zero npm packages).
 - **In the plugin** (never copied into your project): the agents, the skills,
   `CONTRACT.md`, `TICKET-CONTRACT.md`, `TRACKERS.md`, the schemas and the
   scripts.
-- **In your project, git-tracked** — only with `/sprint`: `docs/epics/`,
+- **In your project, git-tracked** — only with `/epic`: `docs/epics/`,
   `docs/adr/`, `docs/sprint-history/`, `.claude/handoffs/` and
   `.claude/memory/`. The other commands only add
   `.claude/context/review-standards.md`, and leave committing it to you.
@@ -123,10 +126,10 @@ hand-rolled, zero npm packages).
 
 ## Extending
 
-- **`/sprint`**: create `agents/{name}.md`, add its transitions to
+- **`/epic`**: create `agents/{name}.md`, add its transitions to
   `scripts/lib/handoff.js` and the agent enum in `schemas/handoff.schema.json`,
   and teach `scripts/next-step.js` the new routing.
-- **`/ticket`**: phases and their checks are `PHASES`, `AGENTS` and `COMPLETE`
+- **`/sprint`**: phases and their checks are `PHASES`, `AGENTS` and `COMPLETE`
   in `scripts/ticket-flow.js`.
 - **Another tracker or PR host**: add it to `TRACKERS.md` (and a tracker to
   `PROVIDERS` in `scripts/ticket-flow.js`).

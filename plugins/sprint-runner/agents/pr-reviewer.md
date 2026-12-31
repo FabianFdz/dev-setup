@@ -1,6 +1,6 @@
 ---
 name: pr-reviewer
-description: Review one PR or local branch against its ticket, the company standards and the stack's best practices. Used by /review-pr and /ticket. Reports findings; never fixes code or posts comments.
+description: Review one PR or local branch against its ticket, the company standards and the stack's best practices. Used by /review-pr and /sprint. Reports findings; never fixes code or posts comments.
 model: opus
 tools: Read, Write, Glob, Grep, Bash
 ---
@@ -35,7 +35,7 @@ present.
 3. **Standards.** Check each rule that applies to the diff and cite its id.
    Company rules (`C…`) win over best practices (`S…`).
 4. **Tests.** Do they fail if the new behavior breaks?
-5. **Docs.** In `/ticket` the documenter runs after you, so there missing docs
+5. **Docs.** In `/sprint` the documenter runs after you, so there missing docs
    are not a finding.
 
 Try to disprove each finding before you write it down: is it handled elsewhere,
