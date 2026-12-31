@@ -36,8 +36,14 @@ function makeRepo(t) {
     fs.writeFileSync(path.join(root, '.sprint-runner/tickets', id, name), content);
   commit('app.js');
   git('push', '-q', 'origin', 'main');
-  return { root, git, run, commit, artifact };
+  const history = (id, content = historyFile(id)) =>
+    fs.writeFileSync(path.join(root, '.sprint-runner/history', `${id}.md`), content);
+  const index = () => fs.readFileSync(path.join(root, '.sprint-runner/history/INDEX.md'), 'utf8');
+  return { root, git, run, commit, artifact, history, index };
 }
+
+const historyFile = (id, extra = '') =>
+  `# ${id}: Title\n\n- **Areas:** app.js\n- **Summary:** Uses a | b${extra}\n- **Related:** None\n\n## Decisions\n\n### D1: Pick b\n- **Why:** simpler\n`;
 
 function startTicket(repo, id = 'ABC-1') {
   return repo.run('start', id, '--provider', 'jira', '--branch', `feature/${id}`, '--base', 'main');
@@ -48,6 +54,7 @@ function reachReview(repo, id = 'ABC-1') {
   repo.artifact(id, 'ticket.md');
   repo.run('done', 'intake');
   repo.artifact(id, 'design.md');
+  repo.history(id);
   repo.run('done', 'design');
   repo.commit('app.js');
   repo.run('done', 'code');
@@ -156,6 +163,31 @@ test('refuses unsafe ids, dirty trees, existing branches and a second open ticke
   repo.git('checkout', '-q', 'app.js');
   startTicket(repo);
   assert.match(startTicket(repo, 'ABC-2').error, /still at "intake"/);
+});
+
+test('design needs a history entry, and the index lists every ticket worked on', (t) => {
+  const repo = makeRepo(t);
+  startTicket(repo);
+  assert.match(repo.index(), /^\| ABC-1 \| — .*\| intake \|/m);
+  repo.artifact('ABC-1', 'ticket.md');
+  repo.run('done', 'intake');
+  repo.artifact('ABC-1', 'design.md');
+  assert.match(repo.run('done', 'design').error, /history\/ABC-1.md is missing/);
+  repo.history('ABC-1', '# ABC-1: Title\n\n- **Areas:** app.js\n\n## Decisions\n');
+  const { error } = repo.run('done', 'design');
+  assert.match(error, /Summary/);
+  assert.match(error, /Decisions" is empty/);
+  repo.history('ABC-1');
+  assert.equal(repo.run('done', 'design').next, 'code');
+  assert.match(repo.index(), /^\| \[ABC-1\]\(ABC-1\.md\) \| Title \| app\.js \| Uses a \\\| b \| 1 \| code \| — \| \d{4}-/m);
+});
+
+test('history outlives the ticket folder, and "None" is a valid list of decisions', (t) => {
+  const repo = makeRepo(t);
+  repo.run('init');
+  repo.history('ABC-9', '# ABC-9: Old\n\n- **Areas:** api\n- **Summary:** Nothing decided\n\n## Decisions\nNone\n');
+  repo.run('init');
+  assert.match(repo.index(), /\[ABC-9\]\(ABC-9\.md\) \| Old \| api \| Nothing decided \| 0 \| — \|/);
 });
 
 test('a parked ticket frees the slot and resumes on its branch where it was', (t) => {

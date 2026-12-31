@@ -81,6 +81,13 @@ your reviewers ask for changes, `/sprint ABC-123` picks the PR up again.
 before the docs step is done, and source code touched after the review goes back
 to the reviewer.
 
+Each ticket leaves its decisions behind in `.sprint-runner/history/`: one file
+per ticket (what was decided, why, what was discarded, by whom) and an
+`INDEX.md` table that lists them all. Later tickets, sprint reports and reviews
+read the index and open only what is related. If a new ticket contradicts an old
+decision, you are asked. The history is local to your clone: back it up if you
+move to another one.
+
 The review standards live in `.claude/context/review-standards.md`, with a
 source for each rule. Commit it if you want your team to share it; your own
 additions go under `## Manual`, which is never rewritten. `/review-pr standards`
@@ -121,7 +128,7 @@ hand-rolled, zero npm packages).
   `.claude/memory/`. The other commands only add
   `.claude/context/review-standards.md`, and leave committing it to you.
 - **In your clone only**: `.sprint-runner/` holds ticket snapshots,
-  designs, reviews, sprint reports and your onboarding. It is listed in
+  designs, reviews, the decision history, sprint reports and your onboarding. It is listed in
   `.git/info/exclude`, so it never reaches a PR.
 
 ## Extending

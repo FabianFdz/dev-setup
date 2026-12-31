@@ -34,7 +34,7 @@ its title alone.
 Only what applies to this ticket: a testable outcome, acceptance criteria,
 error and empty cases, roles and permissions, designs, API contract or sample
 data, environment or access, migration or rollout, someone's decision. Check
-the comments and the parent first: it may be answered there. Write each item as
+the comments, the parent and the decision history first: it may be answered there. Write each item as
 the question to ask, and who can answer it if that is known.
 
 ## 3. Dependencies — written and unwritten
@@ -53,7 +53,8 @@ dependency. Report it under both tickets.
 
 ## 4. Issues — what is wrong or ambiguous
 Contradictions inside the ticket, between description and comments, with
-another ticket (name it), or with what the code does today (`path:line`). Terms
+another ticket (name it), with a decision already taken (find it through
+`.sprint-runner/history/INDEX.md` and cite it as `ABC-12 D2`), or with what the code does today (`path:line`). Terms
 that can be read two ways: give both readings. Work that seems already done. A
 ticket too large for one PR.
 

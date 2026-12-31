@@ -12,6 +12,9 @@
  * is verifiable (file exists, commits exist, branch pushed), never because an
  * agent said so. "document" always comes before "pr".
  *
+ * Every command also regenerates history/INDEX.md, the decision history that
+ * later tickets are checked against (see lib/history.js).
+ *
  * Usage:
  *   init                                             create the local workspace
  *   list                                             every ticket started here
@@ -28,6 +31,7 @@
 const fs = require('node:fs');
 const path = require('node:path');
 const { TICKET_ID, WORKSPACE_REL, git, repoRoot, workspacePaths, initWorkspace } = require('./lib/workspace');
+const { historyProblems, writeIndex } = require('./lib/history');
 
 const PHASES = ['intake', 'design', 'code', 'review', 'document', 'pr'];
 const MAX_REJECTIONS = 3;
@@ -69,6 +73,11 @@ function assertBranchName(name, root) {
   if (!name || name.startsWith('-') || tryGit(['check-ref-format', '--branch', name], root) === null) {
     refuse(`"${name}" is not a valid branch name`);
   }
+}
+
+function assertHistory(ctx, state) {
+  const problems = historyProblems(path.join(ctx.paths.historyDir, `${state.id}.md`), state.id);
+  if (problems.length) refuse(problems.join('\n  '));
 }
 
 function hasContent(file) {
@@ -209,7 +218,7 @@ function next(ctx) {
   const state = activeState(ctx);
   if (!state) return { action: 'pick-ticket', reason: 'no active ticket' };
 
-  const common = { ticket: state.id, dir: `${WORKSPACE_REL}/tickets/${state.id}`, branch: state.branch, base: state.base };
+  const common = { ticket: state.id, dir: `${WORKSPACE_REL}/tickets/${state.id}`, branch: state.branch, base: state.base, history: `${WORKSPACE_REL}/history/${state.id}.md` };
   const phase = currentPhase(state);
   if (!phase) {
     return { action: 'pick-ticket', ...common, prUrl: state.prUrl, reason: `${state.id} has a PR ready for review` };
@@ -236,6 +245,7 @@ const COMPLETE = {
   },
   design(ctx, state, dir) {
     if (!hasContent(path.join(dir, 'design.md'))) refuse('design.md is missing or empty');
+    assertHistory(ctx, state);
   },
   code(ctx, state, dir) {
     if (Number(git(['rev-list', '--count', `${state.baseSha}..HEAD`], ctx.root)) === 0) refuse('no commits on the ticket branch');
@@ -257,6 +267,7 @@ const COMPLETE = {
   },
   document(ctx, state, dir) {
     if (!hasContent(path.join(dir, 'docs.md'))) refuse('docs.md is missing — list the docs updated, or why none were needed');
+    assertHistory(ctx, state);
     const changed = git(['diff', '--name-only', `${state.reviewedSha}..HEAD`], ctx.root).split('\n').filter(Boolean);
     const unreviewed = changed.filter((file) => !DOC_FILE.test(file));
     if (unreviewed.length) {
@@ -309,14 +320,21 @@ function moreReviews(ctx) {
   return { ticket: state.id, next: currentPhase(state) || 'ready' };
 }
 
-function list(ctx) {
-  const active = activeState(ctx)?.id;
+function allStates(ctx) {
   return fs
     .readdirSync(ctx.paths.ticketsDir)
     .filter((id) => TICKET_ID.test(id))
     .map((id) => loadState(ctx, id))
-    .filter(Boolean)
-    .map((s) => ({ id: s.id, phase: currentPhase(s) || 'ready', branch: s.branch, prUrl: s.prUrl, active: s.id === active }));
+    .filter(Boolean);
+}
+
+function refreshIndex(ctx) {
+  writeIndex(ctx.paths.historyDir, allStates(ctx).map((s) => ({ ...s, phase: currentPhase(s) || 'ready' })));
+}
+
+function list(ctx) {
+  const active = activeState(ctx)?.id;
+  return allStates(ctx).map((s) => ({ id: s.id, phase: currentPhase(s) || 'ready', branch: s.branch, prUrl: s.prUrl, active: s.id === active }));
 }
 
 const COMMANDS = {
@@ -337,7 +355,9 @@ function main() {
     if (!Object.hasOwn(COMMANDS, command || '')) refuse(`usage: ticket-flow.js ${Object.keys(COMMANDS).join('|')}`);
     const root = repoRoot();
     initWorkspace(root);
-    const result = COMMANDS[command]({ root, paths: workspacePaths(root) }, args);
+    const ctx = { root, paths: workspacePaths(root) };
+    const result = COMMANDS[command](ctx, args);
+    refreshIndex(ctx);
     console.log(JSON.stringify(result, null, 2));
   } catch (e) {
     console.error(`✖ ${e instanceof Refused ? e.message : (e.stderr || e.message).toString().trim()}`);

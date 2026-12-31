@@ -43,7 +43,7 @@ without it, and say in the result that ticket fit was not reviewed.
 ## 4. Review
 Launch `sprint-runner:pr-reviewer` with:
 - `range: <base sha>...<head sha>`
-- `ticket`, `standards`
+- `ticket`, `standards`, `history: .sprint-runner/history/INDEX.md`
 - `output: .sprint-runner/reviews/pr-<N>.md`; if it exists, first rename
   it to `pr-<N>-<previous head, short>.md` and pass it as `previous`
 

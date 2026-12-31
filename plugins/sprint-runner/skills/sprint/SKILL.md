@@ -60,16 +60,16 @@ Run `FLOW next`, do what it says, repeat. Don't pause between mechanical steps.
 | `pick-ticket` | **Pick a ticket** |
 | `intake` | **Intake**, then `FLOW done intake` |
 | `run-agent` | Launch `sprint-runner:<agent>` (below), wait, then `FLOW done <phase>` |
-| `ask-question` | Ask the human the question itself, write the reply under `## Answer` in `<dir>/questions.md`, loop. The agent deletes the file once it has used the answer |
+| `ask-question` | Ask the human the question itself, write the reply under `## Answer` in `<dir>/questions.md` and, dated, under `## Clarifications` in `<dir>/ticket.md`; loop. The agent deletes the file once it has used the answer |
 | `review-limit` | Show the findings that keep coming back and ask: another round with their guidance (`FLOW more-reviews`), or stop here |
 | `open-pr` | **Open the PR** |
 | `stop` | Report `reason` and stop |
 
 **Launching an agent.** Every prompt has `mode: ticket`, `ticket`, `dir`,
-`branch` and `base`, plus the PR feedback if any. `pr-reviewer` instead gets
+`history`, `branch` and `base`, plus the PR feedback if any. `pr-reviewer` instead gets
 `range: origin/<base>...HEAD`, `ticket: <dir>/ticket.md`,
-`standards: .claude/context/review-standards.md`, `output: <dir>/review.md` and
-the `previous` reviews. One agent at a time.
+`standards: .claude/context/review-standards.md`, `output: <dir>/review.md`,
+`history: .sprint-runner/history/INDEX.md` and the `previous` reviews. One agent at a time.
 
 If `done` refuses because the agent left something unfinished, relaunch it once
 with the exact message. If it refuses again, stop and report. If the agent wrote
@@ -107,7 +107,9 @@ to do with it. Never stash, commit or discard it yourself.
 1. Write `<dir>/ticket.md` in the `TRACKERS.md` format, keeping any
    `## Clarifications` already there.
 2. Is it workable? You need a clear outcome, criteria you could test, and no
-   dependency still missing. Look in the comments, links, parent and code first.
+   dependency still missing. Look in the comments, links, parent, code and
+   `.sprint-runner/history/INDEX.md` first: it may have been decided already. If
+   the ticket contradicts a past decision, show both and ask.
 3. Ask the human everything that is missing at once, and record the answers
    under `## Clarifications`. If someone else has to answer, offer to leave this
    ticket and pick another.

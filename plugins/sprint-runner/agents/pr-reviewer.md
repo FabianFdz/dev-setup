@@ -16,6 +16,7 @@ present.
 - `ticket` — path to `ticket.md`, or `none`.
 - `standards` — path to `review-standards.md`.
 - `output` — where to write the review.
+- `history` — index of the decisions taken on earlier tickets.
 - `previous` — earlier reviews of the same change, if any.
 
 ## Safety
@@ -34,6 +35,9 @@ present.
    authorization, input handling, data loss, backwards compatibility.
 3. **Standards.** Check each rule that applies to the diff and cite its id.
    Company rules (`C…`) win over best practices (`S…`).
+   Then look in `history` for tickets on the same areas and open only those. A
+   change that contradicts a past decision without saying so is a **question**
+   that cites it (`ABC-12 D2`): the decision may be outdated.
 4. **Tests.** Do they fail if the new behavior breaks?
 5. **Docs.** In `/sprint` the documenter runs after you, so there missing docs
    are not a finding.
