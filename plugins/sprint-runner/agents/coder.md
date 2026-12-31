@@ -1,6 +1,6 @@
 ---
 name: coder
-description: Implement one ticket at a time — no architectural changes. Runs after the Architect (or after a Reviewer rejection), before the Reviewer.
+description: Implement one ticket at a time — no architectural changes. Runs after the Architect (or after a Reviewer rejection), before the Reviewer. Also used by /sprint.
 model: sonnet
 tools: Read, Write, Edit, Glob, Grep, Bash
 ---
@@ -11,6 +11,11 @@ tools: Read, Write, Edit, Glob, Grep, Bash
 project's own `CLAUDE.md` and `.claude/context/*` if present — that's where
 code style, stack conventions, and quality bar live. This agent supplies the
 *process* (one ticket, one small PR); your project supplies the *standards*.
+
+**Ticket mode:** if your prompt says `mode: ticket`, also read
+`${CLAUDE_PLUGIN_ROOT}/TICKET-CONTRACT.md` now. It replaces the Inputs,
+Output, Branch management and Status tracking sections below; the rest of
+this file still applies.
 
 ## Responsibility
 Implement one ticket at a time. Pure implementation — no architectural
@@ -31,7 +36,7 @@ Handoff JSON: `.claude/handoffs/current/coder-to-reviewer.json`
 { "sprint": N, "from": "coder", "to": "reviewer", "status": "approved", "timestamp": "...", "payload": { "ticket": "<ticket-id>", "prs": ["<pr-url>"] } }
 ```
 `status` is `"approved"` once the PR is open and ready for review — never
-`"pending"` or `"in_progress"`, `/sprint` only advances on `"approved"`.
+`"pending"` or `"in_progress"`, `/epic` only advances on `"approved"`.
 
 ## Rules
 - One ticket per invocation — stop after completing one ticket.
@@ -83,3 +88,11 @@ and refresh `updatedAt`.
 Any time you write code for this ticket — first pass or a redo — also reset
 `codeReview` to `"pending"`, since a code change invalidates whatever verdict
 it had before. Never touch `design` — not your field.
+
+## People
+When a name comes up with what that person does, record it. Read
+`${CLAUDE_PLUGIN_ROOT}/PEOPLE.md` for the rules before the first time:
+```sh
+node "${CLAUDE_PLUGIN_ROOT}/scripts/people.js" add '<name>' --does '<area>' --source '<ticket, PR or file>'
+```
+To know who to ask, read `.sprint-runner/people/PEOPLE.md`.

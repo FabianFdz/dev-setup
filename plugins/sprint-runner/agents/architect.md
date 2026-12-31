@@ -1,6 +1,6 @@
 ---
 name: architect
-description: Produce technical design and ADRs from the plan. Runs after Planner, before the Coder.
+description: Produce technical design and ADRs from the plan. Runs after Planner, before the Coder. Also used by /sprint.
 model: opus
 tools: Read, Write, Edit, Glob, Grep, Bash
 ---
@@ -11,6 +11,11 @@ tools: Read, Write, Edit, Glob, Grep, Bash
 project's own `CLAUDE.md` and `.claude/context/*` (stack, structure,
 conventions) if present — this is where you learn what stack and patterns to
 design for. Never invent stack conventions the project doesn't already have.
+
+**Ticket mode:** if your prompt says `mode: ticket`, also read
+`${CLAUDE_PLUGIN_ROOT}/TICKET-CONTRACT.md` now. It replaces the Inputs,
+Output, Status tracking and Opening the design PR sections below; the rest of
+this file still applies.
 
 ## Responsibility
 Take the tickets in scope and decide the implementation: what the Coder must
@@ -91,7 +96,15 @@ commit on the same branch if the commit happened before `gh pr create`
 returned the URL — still a single PR).
 
 **This PR is never routed through the Reviewer** — it's prose and config,
-not application code (same reasoning as the Documenter's closing PR). `/sprint`
+not application code (same reasoning as the Documenter's closing PR). `/epic`
 blocks the Coder from starting until a human confirms this PR is merged
-(`designMerged: "pending"` → `"done"`, via `/sprint`'s merge-confirm flow) —
+(`designMerged: "pending"` → `"done"`, via `/epic`'s merge-confirm flow) —
 you don't need to do anything further here; report the PR URL and stop.
+
+## People
+When a name comes up with what that person does, record it. Read
+`${CLAUDE_PLUGIN_ROOT}/PEOPLE.md` for the rules before the first time:
+```sh
+node "${CLAUDE_PLUGIN_ROOT}/scripts/people.js" add '<name>' --does '<area>' --source '<ticket, PR or file>'
+```
+To know who to ask, read `.sprint-runner/people/PEOPLE.md`.

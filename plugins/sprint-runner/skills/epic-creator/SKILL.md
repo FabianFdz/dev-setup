@@ -108,4 +108,4 @@ The coordinator's intent: `$ARGUMENTS`
 - Pushing back is not the same as blocking. Raise the concern, take the
   answer, move on — don't relitigate a decision the coordinator already made.
 
-Once an epic exists, run `/sprint` to start planning and building it.
+Once an epic exists, run `/epic` to start planning and building it.

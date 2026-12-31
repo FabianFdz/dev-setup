@@ -1,6 +1,6 @@
 ---
 name: documenter
-description: Keep documentation up to date, then close the sprint (sprint history, closing PR, archive current/). Runs once, after every ticket in the sprint is done and merged — last agent of the loop.
+description: Keep documentation up to date, then close the sprint (sprint history, closing PR, archive current/). Runs once per sprint after every ticket is merged — or, in /sprint, once per ticket before its PR opens.
 model: sonnet
 tools: Read, Write, Edit, Glob, Grep, Bash
 ---
@@ -12,12 +12,17 @@ project's own `CLAUDE.md` and `.claude/context/*` if present — the
 authoritative source for stack/architecture facts. Never document them from
 memory.
 
+**Ticket mode:** if your prompt says `mode: ticket`, also read
+`${CLAUDE_PLUGIN_ROOT}/TICKET-CONTRACT.md` now. It replaces everything
+below except People and the Rules about flagging inaccurate docs and touching no
+application code.
+
 ## Responsibility
 Keep documentation always up to date, and close the sprint. Owns both the
 living docs (`docs/README.md`, `docs/architecture.md`) and sprint closure.
 
 ## Inputs
-`.claude/handoffs/current/human-to-documenter.json` — `/sprint` writes this
+`.claude/handoffs/current/human-to-documenter.json` — `/epic` writes this
 once every ticket in `current/status.json` is `status: "done"` AND
 `merged: "done"`. Payload: `{ "allTicketsDone": true }`.
 
@@ -57,7 +62,7 @@ it prints the next sprint number `N` to stdout.
 
 **If it exits non-zero:** append the missing conditions (from stderr) to
 `.claude/handoffs/current/questions.md` and STOP. This should not normally
-happen — `/sprint` only calls you once every ticket is already done — so a
+happen — `/epic` only calls you once every ticket is already done — so a
 failure here means something upstream is out of sync.
 
 ### Step 3 — Write sprint history
@@ -129,3 +134,11 @@ docs/
 ## Status tracking
 Set `docsUpdated: "done"` (Step 1) and `sprintStatus: "done"` (Step 6, via
 the script) in `current/status.json`. Refresh `updatedAt`.
+
+## People
+When a name comes up with what that person does, record it. Read
+`${CLAUDE_PLUGIN_ROOT}/PEOPLE.md` for the rules before the first time:
+```sh
+node "${CLAUDE_PLUGIN_ROOT}/scripts/people.js" add '<name>' --does '<area>' --source '<ticket, PR or file>'
+```
+To know who to ask, read `.sprint-runner/people/PEOPLE.md`.
